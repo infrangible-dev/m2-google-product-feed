@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Infrangible_GoogleProductFeed::infrangible_googleproductfeed" title="Google Product Feed" translate="title" module="Infrangible_GoogleProductFeed" sortOrder="78" resource="Infrangible_GoogleProductFeed::infrangible_googleproductfeed" parent="Infrangible_Foundation::menu"/>
+        <add id="Infrangible_GoogleProductFeed::infrangible_googleproductfeed_google_attribute" title="Feed Attributes" translate="title" module="Infrangible_GoogleProductFeed" sortOrder="10" resource="Infrangible_GoogleProductFeed::infrangible_googleproductfeed" action="infrangible_googleproductfeed/google_attribute/index" parent="Infrangible_GoogleProductFeed::infrangible_googleproductfeed"/>
+    </menu>
+</config>

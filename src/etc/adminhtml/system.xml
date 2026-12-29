@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="infrangible_googleproductfeed" sortOrder="78" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+            <tab>infrangible</tab>
+            <class>separator-top</class>
+            <label>Google Product Feed</label>
+            <resource>Infrangible_GoogleProductFeed::config_infrangible_googleproductfeed</resource>
+            <group id="google" sortOrder="10" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Google Merchant Center</label>
+                <comment>Writes the products of the store view as product feed for the Google Merchant Center. Enter the address of the feed there as file with a scheduled fetch. The feed attributes are in Infrangible > Google Product Feed > Feed Attributes.</comment>
+                <field id="enable" type="select" sortOrder="10" translate="label" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+                <field id="feed_url" type="label" sortOrder="20" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Feed Address</label>
+                    <comment>Exists after the first export of the store view.</comment>
+                    <frontend_model>Infrangible\GoogleProductFeed\Block\Adminhtml\System\Config\FeedUrl</frontend_model>
+                </field>
+                <field id="schedule" type="text" sortOrder="30" translate="label comment" showInDefault="1">
+                    <label>Schedule of the Full Export</label>
+                    <comment>Cron expression, for example 0 */6 * * * for every six hours. The cron job of the full export of the product feed checks it every 15 minutes.</comment>
+                </field>
+                <field id="use_for_delta" type="select" sortOrder="40" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Update changed Products</label>
+                    <comment>The delta export of the product feed updates the products in the feed whose price, stock or feed attributes changed, every minute.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="country" type="select" sortOrder="50" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Target Country</label>
+                    <comment>The country the products are offered in, as in the feed settings of the Google Merchant Center. Prices contain the tax, except for the USA and Canada. Empty: the default country of the store view.</comment>
+                    <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
+                </field>
+                <field id="brand" type="text" sortOrder="60" translate="label comment" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Brand</label>
+                    <comment>For products without brand, only if they are products of your own brand.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

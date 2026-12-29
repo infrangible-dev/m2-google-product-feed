@@ -1,0 +1,56 @@
+{
+    "name": "infrangible/m2-google-product-feed",
+    "description": "Writes the products of the shop as product feed for the Google Merchant Center, with variants, prices including tax, availability and images, kept up to date by the product feed export.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "keywords": [
+        "Magento",
+        "Magento 2",
+        "Adobe Commerce",
+        "Google Shopping",
+        "Google Merchant Center",
+        "product feed",
+        "Google Shopping feed",
+        "shopping ads"
+    ],
+    "homepage": "https://www.infrangible.dev/modules/google-product-feed",
+    "authors": [
+        {
+            "name": "Andreas Knollmann",
+            "email": "a.knollmann@seak.dev",
+            "homepage": "https://www.seak.dev",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "ext-simplexml": "*",
+        "fewedev/base": "~2.4.3",
+        "infrangible/m2-backend-widget": "~4.0.7",
+        "infrangible/m2-catalog-product-feed": "~2.2.0",
+        "infrangible/m2-core": "~5.0.9",
+        "infrangible/m2-foundation": "~3.0.3",
+        "magento/framework": "~103.0.6",
+        "magento/module-backend": "~102.0.6",
+        "magento/module-catalog": "~104.0.6",
+        "magento/module-config": "~101.2.6",
+        "magento/module-directory": "~100.4.6",
+        "magento/module-eav": "~102.1.6",
+        "magento/module-store": "~101.1.6",
+        "magento/module-tax": "~100.4.6",
+        "psr/log": "~2.0.0||~3.0.0"
+    },
+    "require-dev": {
+        "infrangible/phpstan-magento": "~1.2.0"
+    },
+    "autoload": {
+        "files": [
+            "src/registration.php"
+        ],
+        "psr-4": {
+            "Infrangible\\GoogleProductFeed\\": "src"
+        }
+    }
+}
